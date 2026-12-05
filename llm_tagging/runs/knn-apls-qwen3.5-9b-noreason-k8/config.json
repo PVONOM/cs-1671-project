@@ -1,0 +1,17 @@
+{
+  "name": "knn-apls-qwen3.5-9b-noreason-k8",
+  "mode": "knn",
+  "guide": "apls",
+  "model": "qwen/qwen3.5-9b",
+  "reasoning": "none",
+  "k": 8,
+  "context": true,
+  "hint_columns": [
+    "flair_pos_tags",
+    "pos_tags_bidirectional"
+  ],
+  "max_tokens": 8000,
+  "provider": "deepinfra",
+  "quantization": "bf16",
+  "temperature": 0.0
+}

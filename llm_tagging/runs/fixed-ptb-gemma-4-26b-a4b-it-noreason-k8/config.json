@@ -1,0 +1,17 @@
+{
+  "name": "fixed-ptb-gemma-4-26b-a4b-it-noreason-k8",
+  "mode": "fixed",
+  "guide": "ptb",
+  "model": "google/gemma-4-26b-a4b-it",
+  "reasoning": "none",
+  "k": 8,
+  "context": true,
+  "hint_columns": [
+    "flair_pos_tags",
+    "pos_tags_bidirectional"
+  ],
+  "max_tokens": 8000,
+  "provider": "coreweave",
+  "quantization": "bf16",
+  "temperature": 0.0
+}
