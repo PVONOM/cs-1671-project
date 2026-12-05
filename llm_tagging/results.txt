@@ -1,0 +1,569 @@
+
+=== correct-apls-gemma-4-26b-a4b-it-noreason: mode=correct guide=apls model=google/gemma-4-26b-a4b-it reasoning=none
+served by: CoreWeave (454 turns)
+turns ok 454, failed 0; gold words covered 4388/4388 (100.0%); echoed-piece mismatches 0
+tokens: input 109,234, cache read 477,600, output 67,468; cost $0.0550
+Accuracy (%) on the covered gold words:
+                                                CB01   HD20  Pooled     UH  non-UH
+LLM: correct-apls-gemma-4-26b-a4b-it-noreason  95.53  92.60   94.85  99.29   94.19
+Stanford bidirectional                         91.88  91.31   91.75  74.56   94.30
+Flair                                          96.30  94.77   95.94  99.29   95.45
+QCRI BERT                                      87.08  84.70   86.53  49.29   92.05
+BERT + linear (CV)                             91.73  89.73   91.27  96.29   90.53
+RoBERTa + linear (CV)                          89.33  87.66   88.95  92.76   88.38
+
+correct-apls-gemma-4-26b-a4b-it-noreason: top confusions (gold -> predicted)
+golden  llm_correct-apls-gemma-4-26b-a4b-it-noreason
+RB      UH                                              24
+NN      NNP                                             22
+TO      IN                                              12
+NNP     NN                                              10
+IN      RB                                               9
+        RP                                               7
+        UH                                               7
+        TO                                               6
+VB      VBP                                              6
+DT VBZ  WDT VBZ                                          5
+
+correct-apls-gemma-4-26b-a4b-it-noreason: words with the most errors
+token
+so        27
+to        18
+like      10
+that       8
+that's     7
+of         7
+out        6
+what       5
+up         5
+wanna      4
+
+=== correct-apls-qwen3.5-9b-noreason: mode=correct guide=apls model=qwen/qwen3.5-9b reasoning=none
+served by: DeepInfra (454 turns)
+turns ok 454, failed 0; gold words covered 4388/4388 (100.0%); echoed-piece mismatches 0
+tokens: input 595,087, cache read 0, output 86,492; cost $0.0725
+Accuracy (%) on the covered gold words:
+                                        CB01   HD20  Pooled     UH  non-UH
+LLM: correct-apls-qwen3.5-9b-noreason  94.01  90.42   93.19  99.12   92.31
+Stanford bidirectional                 91.88  91.31   91.75  74.56   94.30
+Flair                                  96.30  94.77   95.94  99.29   95.45
+QCRI BERT                              87.08  84.70   86.53  49.29   92.05
+BERT + linear (CV)                     91.73  89.73   91.27  96.29   90.53
+RoBERTa + linear (CV)                  89.33  87.66   88.95  92.76   88.38
+
+correct-apls-qwen3.5-9b-noreason: top confusions (gold -> predicted)
+golden  llm_correct-apls-qwen3.5-9b-noreason
+RB      UH                                      42
+NN      NNP                                     23
+VBP     VB                                      19
+NNP     NN                                      17
+RB      IN                                      17
+IN      UH                                       9
+TO      IN                                       9
+VB      VBP                                      9
+DT      IN                                       8
+DT VBZ  IN VBZ                                   8
+
+correct-apls-qwen3.5-9b-noreason: words with the most errors
+token
+so        37
+to        17
+do        15
+that      14
+like      10
+that's     8
+don't      8
+have       7
+did        6
+kind       6
+
+=== correct-ptb-gemma-4-26b-a4b-it-noreason: mode=correct guide=ptb model=google/gemma-4-26b-a4b-it reasoning=none
+served by: CoreWeave (454 turns)
+turns ok 454, failed 0; gold words covered 4388/4388 (100.0%); echoed-piece mismatches 2
+tokens: input 123,388, cache read 357,664, output 67,385; cost $0.0504
+Accuracy (%) on the covered gold words:
+                                               CB01   HD20  Pooled     UH  non-UH
+LLM: correct-ptb-gemma-4-26b-a4b-it-noreason  96.06  92.10   95.15  99.12   94.56
+Stanford bidirectional                        91.88  91.31   91.75  74.56   94.30
+Flair                                         96.30  94.77   95.94  99.29   95.45
+QCRI BERT                                     87.08  84.70   86.53  49.29   92.05
+BERT + linear (CV)                            91.73  89.73   91.27  96.29   90.53
+RoBERTa + linear (CV)                         89.33  87.66   88.95  92.76   88.38
+
+correct-ptb-gemma-4-26b-a4b-it-noreason: top confusions (gold -> predicted)
+golden  llm_correct-ptb-gemma-4-26b-a4b-it-noreason
+IN      TO                                             20
+NNP     NN                                             20
+NN      NNP                                             9
+IN      RP                                              8
+RB      EX                                              8
+        RP                                              7
+        UH                                              7
+DT VBZ  WDT VBZ                                         6
+RB      CC                                              6
+        IN                                              6
+
+correct-ptb-gemma-4-26b-a4b-it-noreason: words with the most errors
+token
+to        22
+so        16
+that      11
+there     10
+that's     7
+of         7
+out        6
+up         5
+wanna      4
+like       4
+
+=== correct-ptb-qwen3.5-9b-low: mode=correct guide=ptb model=qwen/qwen3.5-9b reasoning=low
+served by: DeepInfra (5 turns)
+turns ok 5, failed 15; gold words covered 17/4388 (0.4%); echoed-piece mismatches 0
+tokens: input 20,640, cache read 0, output 138,456; cost $0.0228
+Accuracy (%) on the covered gold words:
+                                   CB01   HD20  Pooled      UH  non-UH
+LLM: correct-ptb-qwen3.5-9b-low  100.00   80.0   94.12  100.00   92.86
+Stanford bidirectional            91.67  100.0   94.12   66.67  100.00
+Flair                            100.00   80.0   94.12  100.00   92.86
+QCRI BERT                         83.33   80.0   82.35   33.33   92.86
+BERT + linear (CV)                83.33   80.0   82.35  100.00   78.57
+RoBERTa + linear (CV)             66.67   80.0   70.59   66.67   71.43
+
+correct-ptb-qwen3.5-9b-low: top confusions (gold -> predicted)
+golden  llm_correct-ptb-qwen3.5-9b-low
+WDT     WP                                1
+
+correct-ptb-qwen3.5-9b-low: words with the most errors
+token
+what    1
+
+=== correct-ptb-qwen3.5-9b-noreason: mode=correct guide=ptb model=qwen/qwen3.5-9b reasoning=none
+served by: DeepInfra (454 turns)
+turns ok 454, failed 0; gold words covered 4388/4388 (100.0%); echoed-piece mismatches 0
+tokens: input 486,581, cache read 0, output 86,039; cost $0.0616
+Accuracy (%) on the covered gold words:
+                                       CB01   HD20  Pooled     UH  non-UH
+LLM: correct-ptb-qwen3.5-9b-noreason  94.64  91.41   93.89  98.94   93.14
+Stanford bidirectional                91.88  91.31   91.75  74.56   94.30
+Flair                                 96.30  94.77   95.94  99.29   95.45
+QCRI BERT                             87.08  84.70   86.53  49.29   92.05
+BERT + linear (CV)                    91.73  89.73   91.27  96.29   90.53
+RoBERTa + linear (CV)                 89.33  87.66   88.95  92.76   88.38
+
+correct-ptb-qwen3.5-9b-noreason: top confusions (gold -> predicted)
+golden  llm_correct-ptb-qwen3.5-9b-noreason
+NNP     NN                                     34
+VBP     VB                                     24
+RB      UH                                     20
+        IN                                     19
+TO      IN                                     12
+VB      VBP                                    10
+DT      IN                                      8
+DT VBZ  IN VBZ                                  7
+IN      TO                                      6
+NN      UH                                      6
+
+correct-ptb-qwen3.5-9b-noreason: words with the most errors
+token
+so        24
+to        18
+do        18
+that      15
+that's     9
+have       8
+don't      5
+out        5
+of         5
+kind       5
+
+=== fixed-apls-qwen3.5-9b-noreason-k8: mode=fixed guide=apls model=qwen/qwen3.5-9b reasoning=none k=8
+served by: DeepInfra (454 turns)
+turns ok 454, failed 0; gold words covered 4388/4388 (100.0%); echoed-piece mismatches 1
+tokens: input 838,645, cache read 0, output 88,650; cost $0.0972
+Accuracy (%) on the covered gold words:
+                                         CB01   HD20  Pooled     UH  non-UH
+LLM: fixed-apls-qwen3.5-9b-noreason-k8  89.60  85.78   88.72  98.59   87.26
+Stanford bidirectional                  91.88  91.31   91.75  74.56   94.30
+Flair                                   96.30  94.77   95.94  99.29   95.45
+QCRI BERT                               87.08  84.70   86.53  49.29   92.05
+BERT + linear (CV)                      91.73  89.73   91.27  96.29   90.53
+RoBERTa + linear (CV)                   89.33  87.66   88.95  92.76   88.38
+
+fixed-apls-qwen3.5-9b-noreason-k8: top confusions (gold -> predicted)
+golden  llm_fixed-apls-qwen3.5-9b-noreason-k8
+VBP     VB                                       77
+RB      UH                                       43
+NN      NNP                                      32
+RB      IN                                       21
+VBP RB  VB RB                                    20
+VB      VBP                                      17
+DT VBZ  IN VBZ                                   12
+IN      TO                                       12
+NNP     NN                                       12
+JJ      NN                                       10
+
+fixed-apls-qwen3.5-9b-noreason-k8: words with the most errors
+token
+so        34
+don't     28
+do        26
+know      23
+that      18
+to        17
+that's    13
+mean      12
+did       11
+like      11
+
+=== fixed-ptb-gemma-4-26b-a4b-it-noreason-k8: mode=fixed guide=ptb model=google/gemma-4-26b-a4b-it reasoning=none k=8
+served by: CoreWeave (454 turns)
+turns ok 454, failed 0; gold words covered 4388/4388 (100.0%); echoed-piece mismatches 6
+tokens: input 52,097, cache read 695,488, output 67,402; cost $0.0602
+Accuracy (%) on the covered gold words:
+                                                CB01   HD20  Pooled     UH  non-UH
+LLM: fixed-ptb-gemma-4-26b-a4b-it-noreason-k8  95.29  90.92   94.28  94.70   94.22
+Stanford bidirectional                         91.88  91.31   91.75  74.56   94.30
+Flair                                          96.30  94.77   95.94  99.29   95.45
+QCRI BERT                                      87.08  84.70   86.53  49.29   92.05
+BERT + linear (CV)                             91.73  89.73   91.27  96.29   90.53
+RoBERTa + linear (CV)                          89.33  87.66   88.95  92.76   88.38
+
+fixed-ptb-gemma-4-26b-a4b-it-noreason-k8: top confusions (gold -> predicted)
+golden  llm_fixed-ptb-gemma-4-26b-a4b-it-noreason-k8
+IN      TO                                              19
+NN      NNP                                             15
+UH      RB                                              13
+IN      RP                                              11
+NN      JJ                                              11
+RB      IN                                              10
+        RP                                               8
+        JJ                                               7
+UH      DT                                               7
+VBP     VB                                               7
+
+fixed-ptb-gemma-4-26b-a4b-it-noreason-k8: words with the most errors
+token
+to       21
+that     14
+like     13
+so       13
+no       12
+right     6
+out       6
+up        6
+what      6
+all       6
+
+=== fixed-ptb-qwen3.5-9b-noreason-k8: mode=fixed guide=ptb model=qwen/qwen3.5-9b reasoning=none k=8
+served by: DeepInfra (454 turns)
+turns ok 454, failed 0; gold words covered 4388/4388 (100.0%); echoed-piece mismatches 2
+tokens: input 730,139, cache read 0, output 88,025; cost $0.0862
+Accuracy (%) on the covered gold words:
+                                        CB01   HD20  Pooled     UH  non-UH
+LLM: fixed-ptb-qwen3.5-9b-noreason-k8  91.23  84.50   89.68  92.05   89.32
+Stanford bidirectional                 91.88  91.31   91.75  74.56   94.30
+Flair                                  96.30  94.77   95.94  99.29   95.45
+QCRI BERT                              87.08  84.70   86.53  49.29   92.05
+BERT + linear (CV)                     91.73  89.73   91.27  96.29   90.53
+RoBERTa + linear (CV)                  89.33  87.66   88.95  92.76   88.38
+
+fixed-ptb-qwen3.5-9b-noreason-k8: top confusions (gold -> predicted)
+golden  llm_fixed-ptb-qwen3.5-9b-noreason-k8
+VBP     VB                                      78
+UH      RB                                      26
+VBP RB  VB RB                                   22
+IN      TO                                      21
+NNP     NN                                      19
+RB      IN                                      19
+VB      VBP                                     19
+DT VBZ  IN VBZ                                  11
+RB      UH                                      11
+NN      UH                                       9
+
+fixed-ptb-qwen3.5-9b-noreason-k8: words with the most errors
+token
+don't     27
+like      25
+do        25
+to        22
+know      20
+that      19
+mean      12
+that's    12
+no        12
+so        12
+
+=== knn-apls-qwen3.5-9b-noreason-k8: mode=knn guide=apls model=qwen/qwen3.5-9b reasoning=none k=8
+served by: DeepInfra (452 turns)
+turns ok 452, failed 2; gold words covered 4351/4388 (99.2%); echoed-piece mismatches 0
+tokens: input 737,043, cache read 0, output 88,827; cost $0.0870
+Accuracy (%) on the covered gold words:
+                                       CB01   HD20  Pooled     UH  non-UH
+LLM: knn-apls-qwen3.5-9b-noreason-k8  90.47  86.08   89.45  98.58   88.09
+Stanford bidirectional                91.85  91.31   91.73  74.47   94.30
+Flair                                 96.29  94.77   95.93  99.29   95.43
+QCRI BERT                             87.00  84.70   86.46  49.11   92.03
+BERT + linear (CV)                    91.67  89.73   91.22  96.28   90.47
+RoBERTa + linear (CV)                 89.28  87.66   88.90  92.73   88.33
+
+knn-apls-qwen3.5-9b-noreason-k8: top confusions (gold -> predicted)
+golden  llm_knn-apls-qwen3.5-9b-noreason-k8
+VBP     VB                                     89
+RB      UH                                     30
+NN      NNP                                    21
+VBP RB  VB RB                                  21
+IN      TO                                     18
+RB      IN                                     14
+IN      RP                                     11
+NN      UH                                     10
+VBD     MD                                      9
+DT VBZ  IN VBZ                                  8
+
+knn-apls-qwen3.5-9b-noreason-k8: words with the most errors
+token
+so        24
+know      23
+do        23
+don't     22
+to        20
+that      18
+did       16
+mean      11
+like      11
+that's    10
+
+=== knn-ptb-gemma-4-26b-a4b-it-noreason-k8: mode=knn guide=ptb model=google/gemma-4-26b-a4b-it reasoning=none k=8
+served by: CoreWeave (454 turns)
+turns ok 454, failed 0; gold words covered 4388/4388 (100.0%); echoed-piece mismatches 0
+tokens: input 248,844, cache read 384,992, output 67,310; cost $0.0643
+Accuracy (%) on the covered gold words:
+                                              CB01   HD20  Pooled     UH  non-UH
+LLM: knn-ptb-gemma-4-26b-a4b-it-noreason-k8  95.82  89.73   94.42  97.70   93.93
+Stanford bidirectional                       91.88  91.31   91.75  74.56   94.30
+Flair                                        96.30  94.77   95.94  99.29   95.45
+QCRI BERT                                    87.08  84.70   86.53  49.29   92.05
+BERT + linear (CV)                           91.73  89.73   91.27  96.29   90.53
+RoBERTa + linear (CV)                        89.33  87.66   88.95  92.76   88.38
+
+knn-ptb-gemma-4-26b-a4b-it-noreason-k8: top confusions (gold -> predicted)
+golden  llm_knn-ptb-gemma-4-26b-a4b-it-noreason-k8
+IN      TO                                            20
+NN      NNP                                           20
+IN      RP                                            10
+NN      JJ                                            10
+RB      IN                                             9
+VB      VBP                                            9
+IN      DT                                             8
+        RB                                             8
+RB      UH                                             8
+VBP     VB                                             8
+
+knn-ptb-gemma-4-26b-a4b-it-noreason-k8: words with the most errors
+token
+to       20
+that     17
+like     11
+so       10
+no        7
+all       7
+right     6
+there     6
+up        6
+what      6
+
+=== knn-ptb-qwen3.5-9b-noreason-k8: mode=knn guide=ptb model=qwen/qwen3.5-9b reasoning=none k=8
+served by: DeepInfra (453 turns)
+turns ok 453, failed 1; gold words covered 4364/4388 (99.5%); echoed-piece mismatches 3
+tokens: input 628,537, cache read 0, output 86,458; cost $0.0758
+Accuracy (%) on the covered gold words:
+                                      CB01   HD20  Pooled     UH  non-UH
+LLM: knn-ptb-qwen3.5-9b-noreason-k8  91.58  86.48   90.40  96.45   89.50
+Stanford bidirectional               91.85  91.31   91.73  74.47   94.29
+Flair                                96.27  94.77   95.92  99.29   95.42
+QCRI BERT                            87.05  84.70   86.50  49.11   92.05
+BERT + linear (CV)                   91.70  89.73   91.25  96.28   90.50
+RoBERTa + linear (CV)                89.32  87.66   88.93  92.73   88.37
+
+knn-ptb-qwen3.5-9b-noreason-k8: top confusions (gold -> predicted)
+golden  llm_knn-ptb-qwen3.5-9b-noreason-k8
+VBP     VB                                    90
+NNP     NN                                    22
+IN      TO                                    20
+VBP RB  VB RB                                 18
+RB      IN                                    14
+NN      NNP                                   12
+IN      RP                                    10
+UH      RB                                    10
+RB      UH                                     9
+IN      RB                                     8
+
+knn-ptb-qwen3.5-9b-noreason-k8: words with the most errors
+token
+know     23
+do       21
+to       19
+don't    18
+that     17
+like     14
+mean     11
+did      11
+right     8
+was       8
+
+=== zero-apls-gemma-4-26b-a4b-it-noreason: mode=zero guide=apls model=google/gemma-4-26b-a4b-it reasoning=none
+served by: CoreWeave (454 turns)
+turns ok 454, failed 0; gold words covered 4388/4388 (100.0%); echoed-piece mismatches 2
+tokens: input 34,572, cache read 479,968, output 67,307; cost $0.0476
+Accuracy (%) on the covered gold words:
+                                             CB01   HD20  Pooled     UH  non-UH
+LLM: zero-apls-gemma-4-26b-a4b-it-noreason  94.49  90.13   93.48  99.12   92.65
+Stanford bidirectional                      91.88  91.31   91.75  74.56   94.30
+Flair                                       96.30  94.77   95.94  99.29   95.45
+QCRI BERT                                   87.08  84.70   86.53  49.29   92.05
+BERT + linear (CV)                          91.73  89.73   91.27  96.29   90.53
+RoBERTa + linear (CV)                       89.33  87.66   88.95  92.76   88.38
+
+zero-apls-gemma-4-26b-a4b-it-noreason: top confusions (gold -> predicted)
+golden  llm_zero-apls-gemma-4-26b-a4b-it-noreason
+RB      UH                                           34
+NN      NNP                                          29
+VBP     VB                                           14
+TO      IN                                           12
+RB      IN                                           11
+IN      RP                                           10
+        UH                                            8
+        RB                                            7
+        TO                                            7
+RB      CC                                            7
+
+zero-apls-gemma-4-26b-a4b-it-noreason: words with the most errors
+token
+so      41
+to      19
+that    14
+like    12
+know    10
+what     6
+out      6
+up       6
+all      6
+of       5
+
+=== zero-apls-qwen3.5-9b-noreason: mode=zero guide=apls model=qwen/qwen3.5-9b reasoning=none
+served by: DeepInfra (453 turns)
+turns ok 453, failed 1; gold words covered 4371/4388 (99.6%); echoed-piece mismatches 2
+tokens: input 524,230, cache read 0, output 86,434; cost $0.0654
+Accuracy (%) on the covered gold words:
+                                     CB01   HD20  Pooled     UH  non-UH
+LLM: zero-apls-qwen3.5-9b-noreason  89.45  85.44   88.54  98.94   87.00
+Stanford bidirectional              91.88  91.37   91.76  74.65   94.30
+Flair                               96.30  94.68   95.93  99.29   95.43
+QCRI BERT                           87.08  84.74   86.55  49.29   92.07
+BERT + linear (CV)                  91.73  89.66   91.26  96.28   90.52
+RoBERTa + linear (CV)               89.33  87.45   88.90  92.73   88.34
+
+zero-apls-qwen3.5-9b-noreason: top confusions (gold -> predicted)
+golden  llm_zero-apls-qwen3.5-9b-noreason
+VBP     VB                                   57
+RB      UH                                   51
+        IN                                   27
+NN      NNP                                  25
+NNS     NN                                   21
+VBP RB  VB RB                                21
+VB      VBP                                  20
+DT VBZ  IN VBZ                               14
+IN      TO                                   13
+NNP     NN                                   13
+
+zero-apls-qwen3.5-9b-noreason: words with the most errors
+token
+so        38
+don't     28
+do        25
+that      20
+to        19
+people    18
+know      16
+that's    15
+like      11
+have      10
+
+=== zero-ptb-gemma-4-26b-a4b-it-noreason: mode=zero guide=ptb model=google/gemma-4-26b-a4b-it reasoning=none
+served by: CoreWeave (454 turns)
+turns ok 454, failed 0; gold words covered 4388/4388 (100.0%); echoed-piece mismatches 0
+tokens: input 37,974, cache read 370,784, output 67,180; cost $0.0425
+Accuracy (%) on the covered gold words:
+                                            CB01   HD20  Pooled     UH  non-UH
+LLM: zero-ptb-gemma-4-26b-a4b-it-noreason  94.84  90.72   93.89  95.41   93.67
+Stanford bidirectional                     91.88  91.31   91.75  74.56   94.30
+Flair                                      96.30  94.77   95.94  99.29   95.45
+QCRI BERT                                  87.08  84.70   86.53  49.29   92.05
+BERT + linear (CV)                         91.73  89.73   91.27  96.29   90.53
+RoBERTa + linear (CV)                      89.33  87.66   88.95  92.76   88.38
+
+zero-ptb-gemma-4-26b-a4b-it-noreason: top confusions (gold -> predicted)
+golden  llm_zero-ptb-gemma-4-26b-a4b-it-noreason
+IN      TO                                          21
+NN      NNP                                         18
+IN      RP                                          10
+RB      IN                                          10
+UH      DT                                          10
+        RB                                          10
+NN      JJ                                           9
+RB      CC                                           9
+        EX                                           7
+        JJ                                           7
+
+zero-ptb-gemma-4-26b-a4b-it-noreason: words with the most errors
+token
+to       21
+so       18
+that     14
+no       12
+what      8
+there     8
+like      8
+out       6
+up        6
+all       6
+
+=== zero-ptb-qwen3.5-9b-noreason: mode=zero guide=ptb model=qwen/qwen3.5-9b reasoning=none
+served by: DeepInfra (453 turns)
+turns ok 453, failed 1; gold words covered 4371/4388 (99.6%); echoed-piece mismatches 4
+tokens: input 414,526, cache read 0, output 84,661; cost $0.0542
+Accuracy (%) on the covered gold words:
+                                    CB01   HD20  Pooled     UH  non-UH
+LLM: zero-ptb-qwen3.5-9b-noreason  90.87  85.94   89.75  92.73   89.31
+Stanford bidirectional             91.88  91.37   91.76  74.65   94.30
+Flair                              96.30  94.68   95.93  99.29   95.43
+QCRI BERT                          87.08  84.74   86.55  49.29   92.07
+BERT + linear (CV)                 91.73  89.66   91.26  96.28   90.52
+RoBERTa + linear (CV)              89.33  87.45   88.90  92.73   88.34
+
+zero-ptb-qwen3.5-9b-noreason: top confusions (gold -> predicted)
+golden  llm_zero-ptb-qwen3.5-9b-noreason
+VBP     VB                                  51
+NNP     NN                                  35
+RB      IN                                  25
+VB      VBP                                 22
+VBP RB  VB RB                               21
+IN      TO                                  18
+NNS     NN                                  15
+UH      RB                                  15
+RB      UH                                  14
+UH      VB                                  11
+
+zero-ptb-qwen3.5-9b-noreason: words with the most errors
+token
+don't     26
+like      23
+do        23
+to        21
+so        21
+that      17
+people    14
+know      12
+no        12
+that's    10
+
+total spent across all runs: $0.9428
