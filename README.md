@@ -2,7 +2,7 @@
 
 This project compares part-of-speech taggers on hand-checked tags from two sociolinguistic interviews in the [Archive of Pittsburgh Language and Speech (APLS)](https://apls.pitt.edu).
 - **Taggers compared:** Stanford (two models), Flair, a ready-made BERT POS tagger (QCRI), and frozen `bert-base-cased` / `roberta-base` with a trained linear layer.
-- **Results, method and error analysis:** see **[REPORT.md](REPORT.md)**.
+- **Results, method and error analysis of baseline method:** see **[REPORT_baseline.md](REPORT_baseline.md)**.
 
 
 
