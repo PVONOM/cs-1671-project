@@ -8,8 +8,8 @@ This project compares part-of-speech taggers on hand-checked tags from two socio
   - two-stage BERT (cased and uncased): fine-tuned on UD English EWT, then on the APLS gold
 - **Holdout test:** the spoken genres of UD English GUM, which no model was trained or tuned on.
 - **Results, method and error analysis:**
-  - **[REPORT.md](REPORT.md):** baselines and frozen linear probes
-  - **[report_bert_finetune.md](report_bert_finetune.md):** fine-tuned and two-stage BERT, the speaker comparison, and the GUM holdout
+  - **[REPORT_baseline.md](BERT_finetuning_methods/REPORT_baseline.md):** baselines and frozen linear probes
+  - **[report_bert_finetune.md](BERT_finetuning_methods/report_bert_finetune.md):** fine-tuned and two-stage BERT, the speaker comparison, and the GUM holdout
 
 
 
