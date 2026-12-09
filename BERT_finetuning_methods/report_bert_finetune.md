@@ -11,10 +11,10 @@ This report follows `REPORT.md`. That report found that a frozen BERT encoder wi
   - Neither difference from Flair is statistically significant (McNemar p = 0.95 and 0.27).
 - **Two-stage training also solves the cross-interview problem.** Trained on HD20 and tested on CB01, it scores 96.06 (cased) and 96.50 (uncased).
 - **Most of the gain comes from the public treebank.** BERT trained only on EWT, without any APLS gold, already reaches 95.26 (cased) and 95.56 (uncased) pooled.
-- **Holdout test on spoken GUM (about 70k words, never used for training or tuning):**
-  - All BERT variants beat Flair by 1.7–2.6 points, a significant difference.
-  - The APLS stage helps significantly on conversational speech: on GUM's conversation genre, uncased two-stage BERT scores 95.41, against 94.60 for uncased EWT-only (McNemar p < 0.0001) and 92.93 for Flair.
-  - Pooled over all spoken genres, the APLS stage hurts slightly (uncased: 95.51 vs 95.63, p = 0.037), mainly on genres full of names.
+- **APLS holdout test (443 gold words, 10% of each speaker's, never used for training or tuning):**
+  - With every model retrained on the other 90%, two-stage BERT is the most accurate: 95.49 for both cased and uncased, against 94.36 for Flair.
+  - It is significantly better than every model trained on APLS gold alone, and than Stanford and QCRI.
+  - It is not significantly better than Flair (p = 0.40) or than the EWT-only models. That is the same conclusion as cross-validation, now on data that no design choice ever saw.
 - **Gold annotation problem found:** the word "to" is tagged inconsistently between the two interviews (Section 5.3). This affects every model, and has been sent to the annotators.
 
 ## 1. Data
@@ -25,15 +25,14 @@ The data is the same as in `REPORT.md`: 4,388 gold-tagged words from two APLS in
 | CB01 | white speaker | 3,375 | 2,184 | 1,191 |
 | HD20 | Black speaker | 1,013 | 460 | 553 |
 
-Two external corpora were used:
+One external corpus was used:
 
 | Corpus | Used for | Size after preprocessing |
 |---|---|---|
 | UD English EWT r2.14, web text | Stage-1 training | train 12,481 sentences (204,578 tokens → 180,067 without punctuation); dev 1,979 sentences |
-| UD English GUM r2.14, spoken genres only | Holdout test only | 5,653 sentences, 69,565 words |
 
-- Both corpora use Penn Treebank tags in their XPOS column, and split contractions the way APLS does (`do n't`, `gon na`).
-- The APLS transcripts are all lowercase and have no punctuation. So both corpora were lowercased, curly apostrophes were straightened, and punctuation tokens were dropped.
+- EWT uses Penn Treebank tags in its XPOS column, and splits contractions the way APLS does (`do n't`, `gon na`).
+- The APLS transcripts are all lowercase and have no punctuation. So EWT was lowercased and its punctuation tokens were dropped.
 
 ## 2. Method
 
@@ -67,10 +66,7 @@ The label set is the union of the EWT and gold tags (40 tags). This was run for 
 - **Cross-interview check:** train on one interview and test on the other.
 - **Scoring:** exact match per word, the same rule as `get_accuracy_scores.py`.
 - **Significance:** exact McNemar test on the words where the two models disagree.
-- **GUM holdout (`bert_gum_holdout_eval.ipynb`):**
-  - One final stage-2 model per casing was trained on all APLS gold, with early stopping on 10% of APLS turns.
-  - It was scored on GUM once, with no tuning on GUM.
-  - Flair was given the same pre-split, lowercased words.
+- **APLS holdout (`bert_apls_holdout_eval.ipynb`):** a separate run with 10% of the gold held out, described in Section 6.
 
 ## 3. Results on APLS gold
 
@@ -186,59 +182,83 @@ After "to", the two-stage models' errors are spread thinly:
 
 There are also about 12 errors that no single-tag model can avoid. "wanna", "gonna" and "lotta" need two gold tags. Flair can't split these words, but the BERT pipeline does split "wanna" and "gonna".
 
-## 6. Holdout Test: UD English GUM, spoken genres
-GUM was never used for training, tuning or model selection. Accuracy (%):
+## 6. APLS Holdout Test (`bert_apls_holdout_eval.ipynb`)
+The cross-validation in Sections 3–5 used all the gold data, and design choices (two-stage, uncased) were made after seeing those results. This test sets aside gold data that no model or decision ever touched.
 
-| Genre | Words | Flair | Cased EWT only | Cased two-stage | Uncased EWT only | Uncased two-stage |
-|---|---|---|---|---|---|---|
-| **conversation** | 13,068 | 92.93 | 94.31 | 94.90 | 94.60 | **95.41** |
-| interview | 15,933 | 92.39 | 95.97 | 94.41 | **96.34** | 95.68 |
-| vlog | 14,740 | 93.53 | 94.75 | 95.12 | 94.93 | **95.33** |
-| speech | 14,816 | 92.74 | 95.88 | 94.45 | **96.43** | 95.57 |
-| court | 6,109 | 94.04 | 95.24 | 94.65 | **95.86** | 95.48 |
-| podcast | 4,899 | 93.37 | 95.10 | 95.04 | 95.47 | **95.69** |
-| **All spoken** | 69,565 | 93.02 | 95.25 | 94.73 | **95.63** | 95.51 |
-| All spoken, excluding "to" | 67,876 | 92.89 | 95.16 | 94.73 | 95.54 | 95.54 |
+**Design**
+- **Holdout:** whole turns adding up to 10% of each speaker's gold words (seed 0), 443 words in total. The list is saved in `apls_holdout_turns.csv`.
 
-The final stage-2 models stopped at epoch 4 (cased, APLS dev 96.53) and epoch 1 (uncased, APLS dev 96.24).
+  | Speaker | Holdout words | Remaining 90% |
+  |---|---|---|
+  | CB01 interviewee (white) | 218 | 1,966 |
+  | CB01 interviewer (white) | 120 | 1,071 |
+  | HD20 interviewee (Black) | 46 | 414 |
+  | HD20 interviewer (Black) | 59 | 494 |
 
-**Compared with Flair (exact McNemar), every BERT model is significantly better** (p < 0.0001):
+- **Retraining:** every model trained on APLS was retrained with 6-fold CV on the remaining 90%, giving 70% train / 5% dev / 15% test. The recipes are unchanged from Section 2.
+- **Holdout tags:** the 6 fold models' probabilities are averaged on each holdout word. Each fold model's own holdout accuracy is also reported.
+- **Reference taggers:** Stanford, Flair, QCRI and the EWT-only models never trained on APLS, so their existing tags were scored on the same words.
 
-| Model | Conversation: only BERT right | Conversation: only Flair right | All spoken: only BERT right | All spoken: only Flair right |
-|---|---|---|---|---|
-| Cased, EWT only | 469 | 289 | 2,676 | 1,124 |
-| Cased, two-stage | 449 | 191 | 2,052 | 866 |
-| Uncased, EWT only | 471 | 253 | 2,883 | 1,069 |
-| Uncased, two-stage | 498 | 174 | 2,579 | 846 |
+**Accuracy (%)**
 
-**Two-stage vs EWT only (exact McNemar): does the APLS stage help?**
-
-| Model | Scope | Only two-stage right | Only EWT-only right | p | Effect |
+| Tagger | CV on the 90% | Holdout | Holdout CB01 (338 words) | Holdout HD20 (105 words) | Single fold models on holdout |
 |---|---|---|---|---|---|
-| Cased | conversation | 250 | 172 | 0.0002 | helps |
-| Cased | all spoken | 777 | 1,143 | < 0.0001 | hurts |
-| Uncased | conversation | 216 | 110 | < 0.0001 | helps |
-| Uncased | all spoken | 692 | 773 | 0.037 | hurts slightly |
+| Stanford bidirectional | 91.89 | 90.52 | 91.12 | 88.57 | — |
+| Flair | 96.12 | 94.36 | 95.86 | 89.52 | — |
+| QCRI BERT | 87.00 | 82.39 | 82.25 | 82.86 | — |
+| BERT + linear (frozen) | 91.71 | 88.04 | 89.35 | 83.81 | 87.43 ± 0.80 |
+| RoBERTa + linear (frozen) | 89.61 | 89.39 | 90.53 | 85.71 | 87.85 ± 0.62 |
+| BERT top-4 fine-tune | 88.95 | 87.13 | 89.05 | 80.95 | 86.83 ± 1.01 |
+| BERT full fine-tune | 92.93 | 91.87 | 93.20 | 87.62 | 91.46 ± 0.53 |
+| BERT-cased, EWT only | 95.44 | 93.68 | 94.67 | 90.48 | — |
+| **BERT-cased, two-stage** | 96.15 | **95.49** | 96.45 | 92.38 | 94.77 ± 0.46 |
+| BERT-uncased, EWT only | 95.64 | 94.81 | 96.45 | 89.52 | — |
+| **BERT-uncased, two-stage** | **96.60** | **95.49** | 96.45 | 92.38 | **95.26 ± 0.34** |
+
+**Uncased two-stage vs each tagger on the holdout (exact McNemar)**
+
+| Tagger | Only two-stage right | Only other right | p |
+|---|---|---|---|
+| Stanford bidirectional | 30 | 8 | 0.0005 |
+| Flair | 14 | 9 | 0.40 |
+| QCRI BERT | 66 | 8 | < 0.0001 |
+| BERT + linear (frozen) | 41 | 8 | < 0.0001 |
+| RoBERTa + linear (frozen) | 34 | 7 | < 0.0001 |
+| BERT top-4 fine-tune | 42 | 5 | < 0.0001 |
+| BERT full fine-tune | 20 | 4 | 0.0015 |
+| BERT-cased, EWT only | 11 | 3 | 0.057 |
+| BERT-cased, two-stage | 2 | 2 | 1.00 |
+| BERT-uncased, EWT only | 6 | 3 | 0.51 |
+
+**By speaker (holdout, %).** The HD20 counts are very small, so these are only indications.
+
+| Tagger | CB01 interviewee (218) | HD20 interviewee (46) | CB01 interviewer (120) | HD20 interviewer (59) |
+|---|---|---|---|---|
+| Flair | 95.87 | 95.65 | 95.83 | 84.75 |
+| BERT-uncased, EWT only | 96.79 | 93.48 | 95.83 | 86.44 |
+| BERT-cased, two-stage | 96.79 | 95.65 | 95.83 | 89.83 |
+| BERT-uncased, two-stage | 97.25 | 95.65 | 95.00 | 89.83 |
 
 **Interpretation**
-- **The EWT stage holds up on unseen data.** Even without any APLS training, BERT beats Flair on every spoken genre.
-- **The APLS stage helps on speech most like the interviews.** It adds +0.6 (cased) and +0.8 (uncased) on conversation, and gives small gains on vlog and podcast. The conversation gain is significant (see the table below).
-- **The APLS stage hurts on interview, speech and court, by up to 1.5 points.** The main cause is proper nouns:
-  - NNP → NN errors rise from 673 to 1,219 (cased) and from 549 to 782 (uncased).
-  - APLS gold has only 74 lowercase NNP words, so stage 2 pushes unfamiliar lowercase words towards NN. GUM's interviews and speeches are full of names.
-  - The "to" convention adds about 90–100 IN → TO errors (about 0.1 points), because GUM follows the IN convention.
-- **Flair's low GUM score is mostly proper nouns.** Of its 4,854 errors, about 2,260 are NNP/NNPS tagged as NN, JJ or NNS. On lowercased text Flair loses its main cue for names. APLS has few names, so this weakness barely showed there.
+- **The ranking from cross-validation holds on unseen data.** Two-stage is best, followed by Flair and EWT-only, then gold-only fine-tuning and the frozen probes.
+- **Two-stage is significantly better than every model trained on APLS gold alone.** It also beats Stanford and QCRI.
+- **It is still statistically tied with Flair and with the EWT-only models.** The holdout has only 443 words, so a difference of about 1 point can't be confirmed.
+- **The holdout is harder than average, not overfit.** Every tagger scores lower on it than in cross-validation, including Flair and the EWT-only models, which never saw APLS. Flair drops 1.8 points; uncased two-stage drops 1.1.
+- **Averaging the fold models adds little.** Single uncased two-stage fold models score 95.26 ± 0.34, against 95.49 for the average, so the result does not depend on the ensemble.
+- **Errors:** the uncased two-stage model makes 20 holdout errors, spread thinly. The most frequent are NNP → NN (3), "kind of" / "sort of" (3) and WP → WDT (2).
 
 **Caveats**
-- GUM and EWT are both Universal Dependencies treebanks with closely aligned conventions (for example prepositional "to" = IN). That favours the EWT-trained models.
-- Flair was trained on OntoNotes conventions and on cased text, so part of its 2-point deficit on GUM comes from conventions and casing, not tagging ability.
-- GUM is broad spoken English, not Pittsburgh sociolinguistic interviews. The conversation genre is the closest proxy.
+- **Small sample:** 443 words, with only 46 and 59 for the two HD20 speakers. One error on the HD20 interviewee is worth 2.2 points.
+- **Not perfectly independent:** the hyperparameters were chosen in earlier runs that saw all the gold data, though the holdout words themselves were never trained on.
+- **Single seed.**
 
 ## 7. Conclusions
-1. **Two-stage BERT is the best method tried, and ties Flair on APLS.** The uncased version has the fewest errors: 161, against Flair's 178.
+1. **Two-stage BERT is the best method tried, and ties Flair on APLS.**
+   - Cross-validation: the uncased version has the fewest errors (161, against Flair's 178).
+   - APLS holdout: two-stage 95.49 vs Flair 94.36 (p = 0.40).
 2. **The public treebank stage matters most.** It fixes the data shortage (cross-interview 60 → 96) and proper nouns.
-3. **The APLS stage then teaches fillers and the corpus's conventions.** That helps on conversational speech, but makes the model more APLS-specific.
-4. **Recommended model:** `bert-base-uncased`, two-stage. Report the GUM conversation number (95.41) as the external holdout result.
+3. **The APLS stage then teaches fillers and the corpus's conventions.** This makes the model more APLS-specific.
+4. **Recommended model:** `bert-base-uncased`, two-stage. Report the APLS holdout result (95.49) as the held-out estimate.
 
 ## 8. Limitations and next steps
 - **Fix the "to" annotation convention**, then re-score every model.
@@ -251,6 +271,6 @@ The final stage-2 models stopped at epoch 4 (cased, APLS dev 96.53) and epoch 1 
   - `bert_finetune_pos_eval.ipynb`: top-4 and full fine-tune
   - `bert_twostage_pos_eval.ipynb`: cased two-stage
   - `bert_twostage_uncased_pos_eval.ipynb`: uncased two-stage
-  - `bert_gum_holdout_eval.ipynb`: GUM holdout
+  - `bert_apls_holdout_eval.ipynb`: APLS holdout
 - **Sections 3–5:** `python POS-tagging/error_analysis.py`. It reads `*_with_twostage_uncased_preds.csv`.
-- **Section 6:** outputs of `bert_gum_holdout_eval.ipynb`. They are also printed by `error_analysis.py`, which reads `POS-tagging/gum_spoken_holdout_preds.csv`; the Flair-vs-BERT McNemar table is from the notebook.
+- **Section 6:** outputs of `bert_apls_holdout_eval.ipynb`. They are also printed by `error_analysis.py` once the `*_with_apls_holdout_preds.csv` files are copied into `POS-tagging/`. The single-fold accuracies are printed only by the notebook.

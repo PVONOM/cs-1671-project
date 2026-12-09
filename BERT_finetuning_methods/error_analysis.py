@@ -2,8 +2,8 @@
 
 Reads the *_with_twostage_uncased_preds.csv files written by bert_twostage_uncased_pos_eval.ipynb.
 They carry every earlier prediction column too (Stanford, Flair, QCRI, frozen probes, fine-tuned
-and two-stage BERT). If gum_spoken_holdout_preds.csv (from bert_gum_holdout_eval.ipynb) has been
-copied into this folder, the GUM holdout section is printed as well.
+and two-stage BERT). If the *_with_apls_holdout_preds.csv files (from bert_apls_holdout_eval.ipynb)
+have been copied into this folder, the APLS holdout section is printed as well.
 Needs only pandas; run from anywhere:  python POS-tagging/error_analysis.py
 """
 import math
@@ -13,7 +13,6 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILES = {"CB01": "CB01interview1_with_twostage_uncased_preds.csv",
          "HD20": "HD20interview1_with_twostage_uncased_preds.csv"}
-GUM_FILE = os.path.join(HERE, "gum_spoken_holdout_preds.csv")
 MODELS = {"Stanford left3words": "pos_tags_left3words",
           "Stanford bidirectional": "pos_tags_bidirectional",
           "Flair": "flair_pos_tags",
@@ -121,22 +120,38 @@ print(pd.crosstab([pd.Series([r[0] for r in rows], name="file"), pd.Series([r[1]
 print("== Example: first 12 words of CB01 turn 1")
 print(dfs["CB01"].head(12)[["token", "golden"] + EXAMPLE_COLS].to_string(index=False), "\n")
 
-if os.path.exists(GUM_FILE):
-    G = pd.read_csv(GUM_FILE, keep_default_na=False)
-    GUM_MODELS = {"Flair": "flair", "BERT-cased EWT only": "bert_cased_ewt_only",
-                  "BERT-cased two-stage": "bert_cased_twostage", "BERT-uncased EWT only": "bert_uncased_ewt_only",
-                  "BERT-uncased two-stage": "bert_uncased_twostage"}
-    print("== GUM spoken holdout: accuracy (%) by genre")
-    gsub = {gen: G["genre"] == gen for gen in G["genre"].unique()}
-    gsub["ALL SPOKEN"] = G["genre"] != ""
-    print(pd.DataFrame({s: {"words": int(m.sum()), **{k: 100 * (G[m][c] == G[m]["gold"]).mean()
-                                                       for k, c in GUM_MODELS.items()}} for s, m in gsub.items()}).T.round(2), "\n")
-    print("== GUM: two-stage vs EWT only (exact McNemar test)")
-    for v in ["cased", "uncased"]:
-        for s in ["conversation", "ALL SPOKEN"]:
-            sub = G[gsub[s]]
-            x, y, p = mcnemar(sub[f"bert_{v}_twostage"] == sub["gold"], sub[f"bert_{v}_ewt_only"] == sub["gold"])
-            print(f"{v:8} {s:13} only two-stage right {x:5}  only EWT-only right {y:5}  p={p:.4f}")
-    print()
+HO_FILES = {n: os.path.join(HERE, f.replace("_with_twostage_uncased_preds.csv", "_with_apls_holdout_preds.csv"))
+            for n, f in FILES.items()}
+if all(os.path.exists(f) for f in HO_FILES.values()):
+    H = pd.concat([pd.read_csv(f).assign(file=n) for n, f in HO_FILES.items()])
+    H = H[H["golden"].notna()]
+    H["speaker_group"] = H["file"] + " " + (H["speaker"] == H["file"]).map({True: "interviewee", False: "interviewer"})
+    HO_MODELS = {"BERT + linear": "bert_linear_ho", "RoBERTa + linear": "roberta_linear_ho",
+                 "BERT top-4 fine-tune": "bert_top4_ft_ho", "BERT full fine-tune": "bert_full_ft_ho",
+                 "BERT-cased two-stage": "bert_twostage_ho", "BERT-uncased two-stage": "bert_uncased_twostage_ho",
+                 "Stanford left3words": "pos_tags_left3words", "Stanford bidirectional": "pos_tags_bidirectional",
+                 "Flair": "flair_pos_tags", "QCRI BERT": "qcri_bert",
+                 "BERT-cased EWT only": "bert_ewt_only", "BERT-uncased EWT only": "bert_uncased_ewt_only"}
+    ho, pool = H[H["is_holdout"]], H[~H["is_holdout"]]
+    hsub = {"pooled": ho["file"] != "", "CB01": ho["file"] == "CB01", "HD20": ho["file"] == "HD20",
+            **{s: ho["speaker_group"] == s for s in sorted(ho["speaker_group"].unique())}}
+    print("== APLS holdout (bert_apls_holdout_eval.ipynb): 10% of each speaker's gold words, never trained on")
+    print("Retrained models: 6-fold CV on the other 90%; holdout words tagged by the 6 fold models averaged.")
+    print("words:", {s: int(m.sum()) for s, m in hsub.items()})
+    print(pd.DataFrame({"CV on 90%": [acc(pool, c) for c in HO_MODELS.values()],
+                        **{s: [acc(ho, c, m) for c in HO_MODELS.values()] for s, m in hsub.items()}},
+                       index=list(HO_MODELS)).round(2), "\n")
+    print("== APLS holdout: BERT-uncased two-stage vs each model (exact McNemar test)")
+    main_ok = ho["bert_uncased_twostage_ho"] == ho["golden"]
+    rows = []
+    for name, col in HO_MODELS.items():
+        if col == "bert_uncased_twostage_ho":
+            continue
+        x, y, p = mcnemar(main_ok, ho[col] == ho["golden"])
+        rows.append({"model": name, "only two-stage right": x, "only model right": y, "p": round(p, 4)})
+    print(pd.DataFrame(rows).to_string(index=False), "\n")
+    print("== APLS holdout: bert_uncased_twostage_ho confusions (gold -> predicted)")
+    wrong = ho[ho["bert_uncased_twostage_ho"] != ho["golden"]]
+    print(wrong.groupby(["golden", "bert_uncased_twostage_ho"]).size().nlargest(10).to_string(), "\n")
 else:
-    print("(GUM holdout section skipped: copy gum_spoken_holdout_preds.csv from Drive into POS-tagging/ to include it)")
+    print("(APLS holdout section skipped: copy *_with_apls_holdout_preds.csv from Drive into POS-tagging/ to include it)")
