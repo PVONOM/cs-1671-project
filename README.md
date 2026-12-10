@@ -8,8 +8,8 @@ This project compares part-of-speech taggers on hand-checked tags from two socio
   - two-stage BERT (cased and uncased): fine-tuned on UD English EWT, then on the APLS gold
 - **Holdout test:** 10% of each speaker's APLS gold words, held out while every non-LLM model is retrained on the other 90%.
 - **Results, method and error analysis:**
-  - **[REPORT.md](BERT_finetuning_methods/REPORT.md):** baselines and frozen linear probes
-  - **[report_bert_finetune.md](BERT_finetuning_methods/report_bert_finetune.md):** fine-tuned and two-stage BERT, the speaker comparison, and the APLS holdout
+  - **[BERT_finetuning_methods/REPORT.md](BERT_finetuning_methods/REPORT.md):** baselines and frozen linear probes
+  - **[BERT_finetuning_methods/report_bert_finetune.md](BERT_finetuning_methods/report_bert_finetune.md):** fine-tuned and two-stage BERT, the speaker comparison, and the APLS holdout
 
 
 
